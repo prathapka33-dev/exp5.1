@@ -15,3 +15,7 @@ jobs:
         run: echo "Secret value is $NEW_SECRET"
         env:
           MY_SECRET: ${{ secrets.NEW_SECRET }}
+      - name: Use secret
+        run: echo "Secret is $MY_SECRET"
+        env:
+          MY_SECRET: ${{ secrets.NEW_SECRET }}
