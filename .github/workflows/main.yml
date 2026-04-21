@@ -1,0 +1,17 @@
+name: Secret Example Workflow
+
+on:
+  push:
+
+jobs:
+  example-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Use secret as environment variable
+        run: echo "Secret value is $NEW_SECRET"
+        env:
+          MY_SECRET: ${{ secrets.NEW_SECRET }}
